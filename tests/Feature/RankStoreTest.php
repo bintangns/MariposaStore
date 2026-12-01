@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
+use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -57,10 +58,35 @@ class RankStoreTest extends TestCase
         $this->assertNull($king->price);
         $this->assertSame(500000, $king->durations->firstWhere('days', null)->price);
         $this->assertSame(50000, $king->durations->firstWhere('days', 7)->price);
-        $this->assertSame([], $king->durations->first()->commands);
+        $this->assertSame(['global: lp user {uuid} parent set king'], $king->durations->firstWhere('days', null)->commands);
+        $this->assertSame(['global: lp user {uuid} parent addtemp king 7d'], $king->durations->firstWhere('days', 7)->commands);
         $this->assertContains('Semua perintah Duke', $king->features);
         $this->assertContains('/enderchest: Buka ender chest dari mana saja', $king->features);
         $this->assertContains('/repair hand: Perbaiki item di tangan (cooldown 5 menit)', $king->features);
+    }
+
+    public function test_rank_order_delivers_the_synced_luckperms_command(): void
+    {
+        $this->fillRankPrices();
+        $this->artisan('ranks:sync')->assertSuccessful();
+
+        $knight = Product::with('durations')->where('rank_name', 'knight')->firstOrFail();
+        $sevenDays = $knight->durations->firstWhere('days', 7);
+
+        $order = Order::factory()->create([
+            'product_id' => $knight->id,
+            'product_duration_id' => $sevenDays->id,
+            'duration_label' => $sevenDays->label,
+            'duration_days' => $sevenDays->days,
+            'duration_commands' => $sevenDays->commands,
+            'minecraft_username' => 'Steve',
+            'minecraft_uuid' => '069a79f4-44e9-4726-a5be-fca90e38aaf5',
+        ]);
+
+        $this->assertSame(
+            ['global: lp user 069a79f4-44e9-4726-a5be-fca90e38aaf5 parent addtemp knight 7d'],
+            $order->resolveCommands(),
+        );
     }
 
     public function test_sync_is_idempotent_and_leaves_other_products_untouched(): void

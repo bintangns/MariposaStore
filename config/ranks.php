@@ -29,12 +29,32 @@ return [
 
     /**
      * Pilihan durasi yang dijual. Key-nya dipakai di 'prices' tiap rank.
-     * days null = permanen (LuckPerms "parent set", menggantikan rank lama);
-     * selain itu "parent addtemp".
+     *
+     * 'commands' = command yang dikirim ke server lewat RCON setelah
+     * pembayaran, tampil & bisa dilihat di form produk admin. Format:
+     * "target: command" (target dari config/minecraft.php rcon_targets).
+     * Placeholder: :rank = group LuckPerms (key rank di bawah),
+     * {uuid} = UUID pemain (wajib buat "lp user", biar Bedrock ke-cover),
+     * {player} = username.
      */
     'durations' => [
-        'permanent' => ['label' => 'Permanen', 'days' => null, 'sort_order' => 3],
-        '7_days' => ['label' => '7 Hari', 'days' => 7, 'sort_order' => 1],
+        'permanent' => [
+            'label' => 'Permanen',
+            'days' => null,
+            'sort_order' => 3,
+            'commands' => [
+                // "parent set" menggantikan rank lama.
+                'global: lp user {uuid} parent set :rank',
+            ],
+        ],
+        '7_days' => [
+            'label' => '7 Hari',
+            'days' => 7,
+            'sort_order' => 1,
+            'commands' => [
+                'global: lp user {uuid} parent addtemp :rank 7d',
+            ],
+        ],
     ],
 
     /** Perk yang didapat SEMUA rank. */

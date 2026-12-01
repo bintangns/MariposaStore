@@ -80,11 +80,27 @@ class RankCatalog
     }
 
     /**
-     * @return array<string, array{label: string, days: ?int, sort_order: int}>
+     * @return array<string, array{label: string, days: ?int, sort_order: int, commands?: list<string>}>
      */
     public function durations(): array
     {
         return config('ranks.durations', []);
+    }
+
+    /**
+     * Command RCON durasi ini buat satu rank, dengan :rank diganti nama
+     * group LuckPerms-nya. {uuid}/{player} dibiarkan, diganti saat delivery.
+     *
+     * @return list<string>
+     */
+    public function commandsFor(string $rankName, string $durationKey): array
+    {
+        $templates = $this->durations()[$durationKey]['commands'] ?? [];
+
+        return array_values(array_map(
+            fn (string $template) => str_replace(':rank', $rankName, $template),
+            $templates,
+        ));
     }
 
     /**

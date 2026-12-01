@@ -74,14 +74,13 @@ class SyncRankProducts extends Command
                         'label' => $duration['label'],
                         'price' => $rank['prices'][$durationKey],
                         'sort_order' => $duration['sort_order'],
+                        'commands' => $catalog->commandsFor($rankName, $durationKey),
                     ];
 
                     if ($existing = $query->first()) {
                         $existing->update($attributes);
                     } else {
-                        // commands kosong = pakai command LuckPerms otomatis
-                        // dari rank_name (parent set / parent addtemp).
-                        $product->durations()->create([...$attributes, 'days' => $duration['days'], 'commands' => []]);
+                        $product->durations()->create([...$attributes, 'days' => $duration['days']]);
                     }
                 }
 
