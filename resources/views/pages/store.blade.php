@@ -41,6 +41,46 @@
     @media (max-width:880px) { .mp-store-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:560px) { .mp-store-grid { grid-template-columns:1fr; } .mp-store-card { padding:1.4rem; } .mp-store-card__description { min-height:0; } .mp-store-hero { padding:1.6rem; } .mp-store-hero::after { right:-8%; font-size:8rem; } }
     @media (prefers-reduced-motion:reduce) { .mp-store-card,.mp-store-card__action { transition:none; } .mp-store-card:hover,.mp-store-card__action:hover { transform:none; } }
+
+    /* Rank (data dari config/ranks.php) */
+    .mp-rank-card__tier { position:absolute; top:-2px; left:-2px; padding:.28rem .6rem; border:2px solid var(--card-accent); background:color-mix(in srgb,var(--card-accent) 30%,#121a12); color:#fff; font-family:'JetBrains Mono',monospace; font-size:.66rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .mp-rank-prices { list-style:none; margin:0; padding:1.15rem 0; display:flex; flex-direction:column; gap:.55rem; border-bottom:1px solid rgba(255,255,255,.08); }
+    .mp-rank-prices li { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem; padding:.55rem .7rem; border:1px solid color-mix(in srgb,var(--card-accent) 30%,transparent); background:rgba(0,0,0,.18); }
+    .mp-rank-prices__label { color:#a1a1b1; font-family:'JetBrains Mono',monospace; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    .mp-rank-prices__value { text-align:right; color:#fff; font-size:1.05rem; font-weight:800; letter-spacing:-.02em; white-space:nowrap; }
+    .mp-rank-prices__value s { display:block; color:#777789; font-size:.72rem; font-weight:500; }
+    .mp-rank-prices__value--muted { color:#818193; font-size:.78rem; font-weight:600; }
+    .mp-rank-card__group { color:var(--card-accent); font-family:'JetBrains Mono',monospace; font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-top:.35rem; }
+    .mp-rank-card__group:first-child { margin-top:0; }
+    .mp-rank-card__kit { margin:0 0 1.25rem; border:1px solid rgba(255,255,255,.09); background:rgba(0,0,0,.16); }
+    .mp-rank-card__kit summary { cursor:pointer; padding:.65rem .8rem; color:#e0e7d9; font-family:'JetBrains Mono',monospace; font-size:.74rem; font-weight:700; }
+    .mp-rank-card__kit summary:focus-visible { outline:2px solid var(--card-accent); outline-offset:2px; }
+    .mp-rank-card__kit ul { list-style:none; margin:0; padding:0 .8rem .8rem; display:flex; flex-direction:column; gap:.4rem; }
+    .mp-rank-card__kit li { color:#c2c2d0; font-size:.78rem; line-height:1.4; padding-left:1rem; position:relative; }
+    .mp-rank-card__kit li::before { content:"▪"; position:absolute; left:0; color:var(--card-accent); }
+    .mp-rank-section-title { color:#fff; font-family:'JetBrains Mono',monospace; font-size:1.1rem; font-weight:800; margin:0 0 .4rem; }
+    .mp-rank-section-lead { color:#a1a1b1; font-size:.84rem; line-height:1.55; margin:0 0 1.1rem; }
+    .mp-rank-compare { margin-top:2.5rem; }
+    .mp-rank-compare__scroll { overflow-x:auto; border:2px solid #3b4f38; background:#121912; box-shadow:5px 5px 0 #080b08; }
+    .mp-rank-compare table { width:100%; min-width:44rem; border-collapse:collapse; font-size:.8rem; }
+    .mp-rank-compare th, .mp-rank-compare td { padding:.7rem .8rem; border-bottom:1px solid rgba(255,255,255,.06); text-align:center; vertical-align:middle; }
+    .mp-rank-compare thead th { position:sticky; top:0; background:#182118; border-bottom:2px solid #3b4f38; }
+    .mp-rank-compare__rank { display:block; color:var(--rank-color); font-family:'JetBrains Mono',monospace; font-size:.92rem; font-weight:800; }
+    .mp-rank-compare__tier { display:block; color:#818193; font-family:'JetBrains Mono',monospace; font-size:.64rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-top:.15rem; }
+    .mp-rank-compare tbody th { position:sticky; left:0; z-index:1; min-width:11rem; background:#141c14; color:#e0e7d9; font-weight:600; text-align:left; }
+    .mp-rank-compare tbody th small { display:block; color:#818193; font-size:.7rem; font-weight:400; margin-top:.15rem; }
+    .mp-rank-compare thead th:first-child { left:0; z-index:2; text-align:left; color:#818193; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; }
+    .mp-rank-compare td { color:#c2c2d0; white-space:nowrap; }
+    .mp-rank-compare__group th { position:static; padding:.55rem .8rem; background:#1b261a !important; color:#f4c56f; font-family:'JetBrains Mono',monospace; font-size:.68rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; text-align:left; }
+    .mp-rank-compare__yes { color:#86efac; font-weight:800; }
+    .mp-rank-compare__no { color:#525264; }
+    .mp-rank-compare__price { color:#fff; font-weight:700; white-space:nowrap; }
+    .mp-rank-notes { margin-top:1.75rem; padding:1.25rem 1.4rem; border:2px solid #5a704c; background:rgba(244,197,111,.05); box-shadow:5px 5px 0 #080b08; }
+    .mp-rank-notes h3 { color:#f4c56f; font-family:'JetBrains Mono',monospace; font-size:.8rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin:0 0 .8rem; }
+    .mp-rank-notes ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.6rem; }
+    .mp-rank-notes li { position:relative; padding-left:1.1rem; color:#c9d2c2; font-size:.82rem; line-height:1.55; }
+    .mp-rank-notes li::before { content:"!"; position:absolute; left:0; color:#f4c56f; font-family:'JetBrains Mono',monospace; font-weight:800; }
+    @media (max-width:560px) { .mp-rank-notes { padding:1.1rem; } .mp-rank-compare tbody th { min-width:8.5rem; max-width:10rem; } }
 </style>
 @endpush
 
@@ -107,8 +147,12 @@
                     ->values();
                 $featurePreview = $visibleFeatures->take(5);
                 $remainingFeatures = $visibleFeatures->count() - $featurePreview->count();
+                $rank = $rankCatalog->find($product->rank_name);
             @endphp
             <article class="mp-store-card" style="--card-accent:{{ $product->color ?? '#a78bfa' }};">
+                @if($rank)
+                <span class="mp-rank-card__tier">Tier {{ $rank['tier'] }}</span>
+                @endif
                 <div class="mp-store-card__top">
                     <div class="mp-store-card__icon" aria-hidden="true">
                         @if($product->requires_nickname)
@@ -165,6 +209,56 @@
                     $allDurationsBlocked = $product->durations->isNotEmpty() && $product->durations->every(fn ($d) => !$isDurationBuyable($d));
                     $isBlocked = ($ownedTier && $product->sort_order <= $ownedTier['sort_order'] && !$bestUpgrade) || $allDurationsBlocked;
                 @endphp
+                @if($rank)
+                {{-- Kartu rank: harga tiap durasi + perk terstruktur dari config/ranks.php --}}
+                <ul class="mp-rank-prices" aria-label="Harga {{ $product->name }}">
+                    @foreach($product->durations->sortBy(fn ($d) => $d->days === null ? 0 : $d->days) as $duration)
+                    @php
+                        $creditKey = "{$product->id}-{$duration->id}";
+                        $upgradePrice = isset($upgradeCredits[$creditKey]) ? max(0, $duration->price - $upgradeCredits[$creditKey]['credit']) : null;
+                        $shownPrice = $upgradePrice ?? Setting::applyPromo($duration->price);
+                    @endphp
+                    <li>
+                        <span class="mp-rank-prices__label">{{ $duration->days === null ? 'Permanen' : $duration->label }}</span>
+                        @if($upgradePrice === 0)
+                        <span class="mp-rank-prices__value mp-rank-prices__value--muted">Tidak tersedia</span>
+                        @else
+                        <span class="mp-rank-prices__value">
+                            @if($shownPrice < $duration->price)<s>{{ $duration->formatted_price }}</s>@endif
+                            Rp {{ number_format($shownPrice, 0, ',', '.') }}
+                        </span>
+                        @endif
+                    </li>
+                    @endforeach
+                </ul>
+                <ul class="mp-store-card__features" aria-label="Benefit {{ $product->name }}">
+                    <li class="mp-rank-card__group">Perk dasar</li>
+                    <li><span class="mp-store-card__check" aria-hidden="true">✓</span><span>{{ collect($rankCatalog->sharedPerks())->pluck('title')->implode(', ') }}</span></li>
+                    <li class="mp-rank-card__group">Slot &amp; tanah</li>
+                    @foreach($rankCatalog->slotDefinitions() as $slotKey => $slot)
+                    @isset($rank['slots'][$slotKey])
+                    <li><span class="mp-store-card__check" aria-hidden="true">✓</span><span>{{ $slot['label'] }}: <strong style="color:#fff;">{{ $rankCatalog->formatSlot($slotKey, $rank['slots'][$slotKey]) }}</strong></span></li>
+                    @endisset
+                    @endforeach
+                    <li class="mp-rank-card__group">Perintah</li>
+                    @if($rank['previous_name'])
+                    <li><span class="mp-store-card__check" aria-hidden="true">✓</span><span>Semua perintah {{ $rank['previous_name'] }}</span></li>
+                    @endif
+                    @foreach($rank['new_commands'] as $commandKey => $commandValue)
+                    <li><span class="mp-store-card__check" aria-hidden="true">✓</span><span>{{ $rankCatalog->describeCommand($commandKey, $commandValue) }}</span></li>
+                    @endforeach
+                </ul>
+                @if(!empty($rank['kit']))
+                <details class="mp-rank-card__kit">
+                    <summary>Isi kit mingguan ({{ count($rank['kit']) }} item)</summary>
+                    <ul>
+                        @foreach($rank['kit'] as $kitItem)
+                        <li>{{ $kitItem }}</li>
+                        @endforeach
+                    </ul>
+                </details>
+                @endif
+                @else
                 <div class="mp-store-card__price">
                     <div class="mp-store-card__price-label">
                         {{ $bestUpgrade ? 'Harga upgrade mulai dari' : ($product->durations->isNotEmpty() ? 'Harga mulai dari' : 'Harga') }}
@@ -195,6 +289,7 @@
                 @else
                 <p class="mp-store-card__empty">Lihat detail produk untuk informasi lengkap.</p>
                 @endif
+                @endif
 
                 @if(Setting::isMaintenanceMode())
                 <span class="mp-store-card__action mp-store-card__action--disabled" title="{{ Setting::maintenanceMessage() }}">Store Maintenance</span>
@@ -209,6 +304,97 @@
             </article>
             @endforeach
         </div>
+
+        @php
+            $comparedRanks = collect($rankCatalog->ranks())
+                ->map(fn (array $rank, string $rankName) => [...$rank, 'product' => $items->firstWhere('rank_name', $rankName)])
+                ->filter(fn (array $rank) => $rank['product'] !== null);
+        @endphp
+        @if($comparedRanks->isNotEmpty())
+        <section class="mp-rank-compare" aria-labelledby="rank-compare-title">
+            <h3 id="rank-compare-title" class="mp-rank-section-title">Perbandingan Rank</h3>
+            <p class="mp-rank-section-lead">Rank yang lebih tinggi sudah termasuk semua perintah dari rank di bawahnya.</p>
+            <div class="mp-rank-compare__scroll" tabindex="0" role="region" aria-label="Tabel perbandingan rank, bisa digeser ke samping">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Perk</th>
+                            @foreach($comparedRanks as $rank)
+                            <th scope="col" style="--rank-color:{{ $rank['color'] }};">
+                                <span class="mp-rank-compare__rank">{{ $rank['name'] }}</span>
+                                <span class="mp-rank-compare__tier">Tier {{ $rank['tier'] }}</span>
+                            </th>
+                            @endforeach
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="mp-rank-compare__group"><th colspan="{{ $comparedRanks->count() + 1 }}" scope="colgroup">Harga</th></tr>
+                        @foreach($rankCatalog->durations() as $duration)
+                        <tr>
+                            <th scope="row">{{ $duration['label'] }}</th>
+                            @foreach($comparedRanks as $rank)
+                            @php
+                                $rankDuration = $rank['product']->durations->first(fn ($d) => $d->days === $duration['days']);
+                            @endphp
+                            <td class="mp-rank-compare__price">{{ $rankDuration ? 'Rp '.number_format(Setting::applyPromo($rankDuration->price), 0, ',', '.') : '—' }}</td>
+                            @endforeach
+                        </tr>
+                        @endforeach
+
+                        <tr class="mp-rank-compare__group"><th colspan="{{ $comparedRanks->count() + 1 }}" scope="colgroup">Perk dasar</th></tr>
+                        @foreach($rankCatalog->sharedPerks() as $perk)
+                        <tr>
+                            <th scope="row">{{ $perk['title'] }}<small>{{ $perk['description'] }}</small></th>
+                            @foreach($comparedRanks as $rank)
+                            <td><span class="mp-rank-compare__yes" aria-label="Ya">✓</span></td>
+                            @endforeach
+                        </tr>
+                        @endforeach
+
+                        <tr class="mp-rank-compare__group"><th colspan="{{ $comparedRanks->count() + 1 }}" scope="colgroup">Slot &amp; tanah</th></tr>
+                        @foreach($rankCatalog->slotDefinitions() as $slotKey => $slot)
+                        <tr>
+                            <th scope="row">{{ $slot['label'] }}</th>
+                            @foreach($comparedRanks as $rank)
+                            <td>{{ isset($rank['slots'][$slotKey]) ? $rankCatalog->formatSlot($slotKey, $rank['slots'][$slotKey]) : '—' }}</td>
+                            @endforeach
+                        </tr>
+                        @endforeach
+
+                        <tr class="mp-rank-compare__group"><th colspan="{{ $comparedRanks->count() + 1 }}" scope="colgroup">Perintah</th></tr>
+                        @foreach($rankCatalog->commandDefinitions() as $commandKey => $command)
+                        <tr>
+                            <th scope="row">{{ $command['label'] }}<small>{{ $command['description'] }}</small></th>
+                            @foreach($comparedRanks as $rank)
+                            @php $commandValue = $rank['commands'][$commandKey] ?? null; @endphp
+                            <td>
+                                @if($commandValue === null)
+                                <span class="mp-rank-compare__no" aria-label="Tidak">—</span>
+                                @elseif(is_string($commandValue))
+                                {{ $commandValue }}
+                                @else
+                                <span class="mp-rank-compare__yes" aria-label="Ya">✓</span>
+                                @endif
+                            </td>
+                            @endforeach
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        @if($rankCatalog->notes() !== [])
+        <aside class="mp-rank-notes" aria-labelledby="rank-notes-title">
+            <h3 id="rank-notes-title">Catatan penting</h3>
+            <ul>
+                @foreach($rankCatalog->notes() as $note)
+                <li>{{ $note }}</li>
+                @endforeach
+            </ul>
+        </aside>
+        @endif
+        @endif
     </div>
     @empty
     <div style="text-align:center;padding:4rem;color:#64748b;">

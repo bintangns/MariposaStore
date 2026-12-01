@@ -6,12 +6,13 @@ use App\Models\Gradient;
 use App\Models\Order;
 use App\Models\Product;
 use App\Services\MinecraftService;
+use App\Services\RankCatalog;
 
 class StoreController extends Controller
 {
     public function __construct(private MinecraftService $minecraft) {}
 
-    public function index()
+    public function index(RankCatalog $rankCatalog)
     {
         $products = Product::active()->with('category', 'durations')->get()
             ->groupBy(fn (Product $product) => $product->category->name ?? 'Lainnya');
@@ -25,7 +26,7 @@ class StoreController extends Controller
             $ownedRankTiers = Order::highestOwnedRankTierFor($username);
         }
 
-        return view('pages.store', compact('products', 'groupLabel', 'upgradeCredits', 'ownedRankTiers'));
+        return view('pages.store', compact('products', 'groupLabel', 'upgradeCredits', 'ownedRankTiers', 'rankCatalog'));
     }
 
     public function show(Product $product)
