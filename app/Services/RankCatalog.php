@@ -143,6 +143,17 @@ class RankCatalog
     }
 
     /**
+     * Pembanding jatah pemain biasa tanpa rank, mis. "biasa 5". Null kalau
+     * slot ini gak punya 'base' di config.
+     */
+    public function baseSlotNote(string $slotKey): ?string
+    {
+        $base = $this->slotDefinitions()[$slotKey]['base'] ?? null;
+
+        return $base === null ? null : "biasa {$base}";
+    }
+
+    /**
      * Masalah harga di config yang bikin rank gak boleh di-sync: harga
      * belum diisi ([HARGA]), bukan angka, terlalu kecil, atau gak lebih
      * mahal dari rank di bawahnya (sistem upgrade memotong harga rank baru
@@ -200,7 +211,9 @@ class RankCatalog
 
         foreach ($this->slotDefinitions() as $slotKey => $slot) {
             if (isset($rank['slots'][$slotKey])) {
-                $features[] = "{$slot['label']}: {$this->formatSlot($slotKey, $rank['slots'][$slotKey])}";
+                $baseNote = $this->baseSlotNote($slotKey);
+                $features[] = "{$slot['label']}: {$this->formatSlot($slotKey, $rank['slots'][$slotKey])}"
+                    .($baseNote ? " ({$baseNote})" : '');
             }
         }
 

@@ -63,6 +63,15 @@ class RankStoreTest extends TestCase
         $this->assertContains('Semua perintah Duke', $king->features);
         $this->assertContains('/enderchest: Buka ender chest dari mana saja', $king->features);
         $this->assertContains('/repair hand: Perbaiki item di tangan (cooldown 5 menit)', $king->features);
+        $this->assertContains('Chest Shop: 20 toko (biasa 5)', $king->features);
+
+        $knightFeatures = $ranks->first()->features;
+        $this->assertContains('Chest Shop: 8 toko (biasa 5)', $knightFeatures);
+        $this->assertEmpty(array_filter($knightFeatures, fn (string $feature) => str_starts_with($feature, '/tp')));
+        $this->assertContains(
+            '/tp <pemain>: Teleport langsung ke pemain lain tanpa perlu /tpa dan tanpa menunggu diterima',
+            $ranks->firstWhere('rank_name', 'paladin')->features,
+        );
     }
 
     public function test_rank_order_delivers_the_synced_luckperms_command(): void
@@ -119,6 +128,9 @@ class RankStoreTest extends TestCase
             ->assertSee('Isi kit mingguan')
             ->assertSee('Perbandingan Rank')
             ->assertSee('cooldown 10 menit')
+            ->assertSeeInOrder(['Player Warp', 'Chest Shop', 'Pemain biasa: 5 toko', '8 toko', '10 toko', '13 toko', '16 toko', '20 toko', 'Claim tanah'])
+            ->assertSee('/tp ke pemain')
+            ->assertSee('/tp hanya bisa untuk pindah KE pemain lain.')
             ->assertSee('Catatan penting')
             ->assertSee('Rank permanen menggantikan rank sebelumnya.');
     }

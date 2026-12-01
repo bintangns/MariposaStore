@@ -73,11 +73,16 @@ return [
         ],
     ],
 
-    /** Label slot & tanah. ":value" diganti angka dari tiap rank. */
+    /**
+     * Label slot & tanah. ":value" diganti angka dari tiap rank.
+     * 'base' (opsional) = jatah pemain biasa tanpa rank, ditampilkan sebagai
+     * pembanding, mis. "8 toko (biasa 5)".
+     */
     'slots' => [
         'home' => ['label' => 'Rumah (home)', 'format' => '+:value slot'],
         'auction' => ['label' => 'Lelang (auction)', 'format' => '+:value slot'],
         'player_warp' => ['label' => 'Player Warp', 'format' => '+:value slot'],
+        'chest_shop' => ['label' => 'Chest Shop', 'format' => ':value toko', 'base' => 5],
         'max_claims' => ['label' => 'Claim tanah', 'format' => 'maks :value claim'],
         'bonus_chunks' => ['label' => 'Bonus chunk', 'format' => '+:value chunk'],
     ],
@@ -86,6 +91,8 @@ return [
      * Daftar perintah (urutan ini dipakai di tabel perbandingan). Tiap rank
      * cukup menulis perintah BARU-nya saja; rank yang lebih tinggi otomatis
      * mewarisi semua perintah rank di bawahnya.
+     * 'compare_label' (opsional) = nama baris di tabel perbandingan kalau
+     * beda dari 'label'.
      */
     'commands' => [
         'disposal' => ['label' => '/disposal', 'description' => 'Tempat sampah virtual'],
@@ -94,6 +101,11 @@ return [
         'back' => ['label' => '/back', 'description' => 'Kembali ke lokasi sebelumnya, termasuk setelah mati'],
         'craft' => ['label' => '/craft', 'description' => 'Meja kerja jarak jauh'],
         'repair' => ['label' => '/repair hand', 'description' => 'Perbaiki item di tangan'],
+        'tp' => [
+            'label' => '/tp <pemain>',
+            'compare_label' => '/tp ke pemain',
+            'description' => 'Teleport langsung ke pemain lain tanpa perlu /tpa dan tanpa menunggu diterima',
+        ],
         'feed' => ['label' => '/feed', 'description' => 'Isi rasa lapar penuh'],
         'enderchest' => ['label' => '/enderchest', 'description' => 'Buka ender chest dari mana saja'],
     ],
@@ -115,7 +127,7 @@ return [
                 'permanent' => 50000,
                 '7_days' => 10000,
             ],
-            'slots' => ['home' => 4, 'auction' => 2, 'player_warp' => 1, 'max_claims' => 5, 'bonus_chunks' => 5],
+            'slots' => ['home' => 4, 'auction' => 2, 'player_warp' => 1, 'chest_shop' => 8, 'max_claims' => 5, 'bonus_chunks' => 5],
             'commands' => [
                 'disposal' => true,
                 'nick' => true,
@@ -143,7 +155,7 @@ return [
                 'permanent' => 125000,
                 '7_days' => 20000,
             ],
-            'slots' => ['home' => 6, 'auction' => 3, 'player_warp' => 2, 'max_claims' => 7, 'bonus_chunks' => 10],
+            'slots' => ['home' => 6, 'auction' => 3, 'player_warp' => 2, 'chest_shop' => 10, 'max_claims' => 7, 'bonus_chunks' => 10],
             'commands' => [
                 'nick_color' => true,
                 'back' => true,
@@ -172,10 +184,11 @@ return [
                 'permanent' => 250000,
                 '7_days' => 35000,
             ],
-            'slots' => ['home' => 8, 'auction' => 4, 'player_warp' => 2, 'max_claims' => 9, 'bonus_chunks' => 15],
+            'slots' => ['home' => 8, 'auction' => 4, 'player_warp' => 2, 'chest_shop' => 13, 'max_claims' => 9, 'bonus_chunks' => 15],
             'commands' => [
                 'craft' => true,
                 'repair' => 'cooldown 15 menit',
+                'tp' => true,
             ],
             'kit' => [
                 'Pedang & beliung netherite',
@@ -202,7 +215,7 @@ return [
                 'permanent' => 450000,
                 '7_days' => 55000,
             ],
-            'slots' => ['home' => 10, 'auction' => 5, 'player_warp' => 3, 'max_claims' => 11, 'bonus_chunks' => 25],
+            'slots' => ['home' => 10, 'auction' => 5, 'player_warp' => 3, 'chest_shop' => 16, 'max_claims' => 11, 'bonus_chunks' => 25],
             'commands' => [
                 'feed' => true,
                 'repair' => 'cooldown 10 menit',
@@ -231,7 +244,7 @@ return [
                 'permanent' => 700000,
                 '7_days' => 85000,
             ],
-            'slots' => ['home' => 12, 'auction' => 6, 'player_warp' => 3, 'max_claims' => 13, 'bonus_chunks' => 40],
+            'slots' => ['home' => 12, 'auction' => 6, 'player_warp' => 3, 'chest_shop' => 20, 'max_claims' => 13, 'bonus_chunks' => 40],
             'commands' => [
                 'enderchest' => true,
                 'repair' => 'cooldown 5 menit',
@@ -260,6 +273,10 @@ return [
         'Rank aktif otomatis setelah pembayaran. Kalau kamu sedang online, perk slot/tanah aktif dalam ±2 menit; kalau offline, aktif saat login berikutnya.',
         'Saat checkout, pilih Java atau Bedrock lalu masukkan username Minecraft-mu.',
         'Rank permanen menggantikan rank sebelumnya. Pilih rank yang lebih tinggi dari rank yang sudah kamu miliki.',
+        '/tp hanya bisa untuk pindah KE pemain lain. Tidak bisa menarik pemain (/tphere) dan tidak bisa ke koordinat.',
+        'Pemain yang tidak mau didatangi bisa memakai /tptoggle.',
+        '/tp tidak bisa dipakai untuk masuk ke dalam dungeon.',
+        'Toko (Chest Shop) yang sudah ada tidak dihapus walaupun rank habis. Kamu hanya tidak bisa membuat toko baru melebihi batas.',
     ],
 
 ];

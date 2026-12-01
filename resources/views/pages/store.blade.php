@@ -237,7 +237,7 @@
                     <li class="mp-rank-card__group">Slot &amp; tanah</li>
                     @foreach($rankCatalog->slotDefinitions() as $slotKey => $slot)
                     @isset($rank['slots'][$slotKey])
-                    <li><span class="mp-store-card__check" aria-hidden="true">✓</span><span>{{ $slot['label'] }}: <strong style="color:#fff;">{{ $rankCatalog->formatSlot($slotKey, $rank['slots'][$slotKey]) }}</strong></span></li>
+                    <li><span class="mp-store-card__check" aria-hidden="true">✓</span><span>{{ $slot['label'] }}: <strong style="color:#fff;">{{ $rankCatalog->formatSlot($slotKey, $rank['slots'][$slotKey]) }}</strong>@if($rankCatalog->baseSlotNote($slotKey)) ({{ $rankCatalog->baseSlotNote($slotKey) }})@endif</span></li>
                     @endisset
                     @endforeach
                     <li class="mp-rank-card__group">Perintah</li>
@@ -354,7 +354,7 @@
                         <tr class="mp-rank-compare__group"><th colspan="{{ $comparedRanks->count() + 1 }}" scope="colgroup">Slot &amp; tanah</th></tr>
                         @foreach($rankCatalog->slotDefinitions() as $slotKey => $slot)
                         <tr>
-                            <th scope="row">{{ $slot['label'] }}</th>
+                            <th scope="row">{{ $slot['label'] }}@isset($slot['base'])<small>Pemain biasa: {{ $rankCatalog->formatSlot($slotKey, $slot['base']) }}</small>@endisset</th>
                             @foreach($comparedRanks as $rank)
                             <td>{{ isset($rank['slots'][$slotKey]) ? $rankCatalog->formatSlot($slotKey, $rank['slots'][$slotKey]) : '—' }}</td>
                             @endforeach
@@ -364,7 +364,7 @@
                         <tr class="mp-rank-compare__group"><th colspan="{{ $comparedRanks->count() + 1 }}" scope="colgroup">Perintah</th></tr>
                         @foreach($rankCatalog->commandDefinitions() as $commandKey => $command)
                         <tr>
-                            <th scope="row">{{ $command['label'] }}<small>{{ $command['description'] }}</small></th>
+                            <th scope="row">{{ $command['compare_label'] ?? $command['label'] }}<small>{{ $command['description'] }}</small></th>
                             @foreach($comparedRanks as $rank)
                             @php $commandValue = $rank['commands'][$commandKey] ?? null; @endphp
                             <td>
