@@ -93,7 +93,7 @@ return [
             'description' => 'Langkah pertama untuk petualang yang ingin lebih leluasa.',
             'prices' => [
                 'permanent' => 50000,
-                '7_days' => '[HARGA]',
+                '7_days' => 10000,
             ],
             'slots' => ['home' => 4, 'auction' => 2, 'player_warp' => 1, 'max_claims' => 5, 'bonus_chunks' => 5],
             'commands' => [
@@ -121,7 +121,7 @@ return [
             'description' => 'Nama berwarna dan /back untuk kembali setelah mati.',
             'prices' => [
                 'permanent' => 125000,
-                '7_days' => '[HARGA]',
+                '7_days' => 20000,
             ],
             'slots' => ['home' => 6, 'auction' => 3, 'player_warp' => 2, 'max_claims' => 7, 'bonus_chunks' => 10],
             'commands' => [
@@ -150,7 +150,7 @@ return [
             'description' => 'Crafting dan perbaikan item dari mana saja.',
             'prices' => [
                 'permanent' => 250000,
-                '7_days' => '[HARGA]',
+                '7_days' => 35000,
             ],
             'slots' => ['home' => 8, 'auction' => 4, 'player_warp' => 2, 'max_claims' => 9, 'bonus_chunks' => 15],
             'commands' => [
@@ -180,7 +180,7 @@ return [
             'description' => 'Alat netherite lengkap, /feed, dan repair lebih cepat.',
             'prices' => [
                 'permanent' => 450000,
-                '7_days' => '[HARGA]',
+                '7_days' => 55000,
             ],
             'slots' => ['home' => 10, 'auction' => 5, 'player_warp' => 3, 'max_claims' => 11, 'bonus_chunks' => 25],
             'commands' => [
@@ -208,11 +208,8 @@ return [
             'color' => '#f4c56f',
             'description' => 'Rank tertinggi. Semua perk Mariposa, tanpa kompromi.',
             'prices' => [
-                // Tertulis Rp 70.000 di brief, lebih murah dari Duke.
-                // Kemungkinan typo (700000?) — ranks:sync akan menolak
-                // sampai harga ini lebih tinggi dari Duke.
-                'permanent' => 70000,
-                '7_days' => '[HARGA]',
+                'permanent' => 700000,
+                '7_days' => 85000,
             ],
             'slots' => ['home' => 12, 'auction' => 6, 'player_warp' => 3, 'max_claims' => 13, 'bonus_chunks' => 40],
             'commands' => [
